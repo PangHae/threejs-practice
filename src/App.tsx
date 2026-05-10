@@ -7,6 +7,7 @@ import OrbitControlsChapter from "./chapters/05-orbit-controls";
 import RotationQuaternion from "./chapters/06-rotation-quaternion";
 import InstancedMeshChapter from "./chapters/07-instanced-mesh";
 import MemoryCleanup from "./chapters/08-memory-cleanup";
+import GltfLoader from "./chapters/09-gltf-loader";
 
 const CHAPTERS = [
   { id: "01", label: "Basic Scene", Component: BasicScene },
@@ -17,6 +18,7 @@ const CHAPTERS = [
   { id: "06", label: "Euler vs Quaternion", Component: RotationQuaternion },
   { id: "07", label: "InstancedMesh", Component: InstancedMeshChapter },
   { id: "08", label: "Memory Cleanup", Component: MemoryCleanup },
+  { id: "09", label: "GLTF Loader", Component: GltfLoader },
 ];
 
 export default function App() {
