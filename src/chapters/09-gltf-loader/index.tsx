@@ -52,6 +52,7 @@ export default function GltfLoader() {
   useEffect(() => {
     if (!mountRef.current) return;
 
+    let cancelled = false;
     let frameId: number;
     let objectUrl: string;
     let renderer: THREE.WebGLRenderer;
@@ -62,6 +63,7 @@ export default function GltfLoader() {
     const sourceScene = buildSourceScene();
 
     new GLTFExporter().parseAsync(sourceScene, { binary: true }).then((result) => {
+      if (cancelled) return;
       const blob = new Blob([result as ArrayBuffer], { type: "model/gltf-binary" });
       objectUrl = URL.createObjectURL(blob);
 
@@ -108,6 +110,7 @@ export default function GltfLoader() {
     });
 
     return () => {
+      cancelled = true;
       cancelAnimationFrame(frameId);
       controls?.dispose();
       renderer?.dispose();
@@ -115,6 +118,12 @@ export default function GltfLoader() {
         mount.removeChild(renderer.domElement);
       }
       if (objectUrl) URL.revokeObjectURL(objectUrl);
+      sourceScene.traverse((obj) => {
+        if (obj instanceof THREE.Mesh) {
+          obj.geometry.dispose();
+          (obj.material as THREE.Material).dispose();
+        }
+      });
     };
   }, []);
 
@@ -157,7 +166,7 @@ export default function GltfLoader() {
       )}
       <div
         ref={mountRef}
-        style={{ display: status === "done" ? "inline-block" : "none" }}
+        style={{ display: status === "done" ? "inline-block" : "none", cursor: "grab" }}
       />
     </ChapterLayout>
   );
