@@ -17,31 +17,31 @@ export default function BasicScene() {
     if (!mountRef.current) return;
 
     // TODO: Scene 생성
-    // const scene = new THREE.Scene();
+    const scene = new THREE.Scene();
 
     // TODO: PerspectiveCamera 생성
     // 힌트: PerspectiveCamera(fov, aspect, near, far)
-    // const camera = new THREE.PerspectiveCamera(75, 800 / 600, 0.1, 1000);
-    // camera.position.set(0, 0, 5);
+    const camera = new THREE.PerspectiveCamera(75, 800 / 600, 0.1, 1000);
+    camera.position.set(0, 0, 5);
 
     // TODO: WebGLRenderer 생성 후 mountRef에 붙이기
-    // const renderer = new THREE.WebGLRenderer({ antialias: true });
-    // renderer.setSize(800, 600);
-    // mountRef.current.appendChild(renderer.domElement);
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(800, 600);
+    mountRef.current.appendChild(renderer.domElement);
 
     // TODO: BoxGeometry + MeshBasicMaterial로 큐브 만들기
-    // const geometry = new THREE.BoxGeometry(1, 1, 1);
-    // const material = new THREE.MeshBasicMaterial({ color: 0x00ff88 });
-    // const cube = new THREE.Mesh(geometry, material);
-    // scene.add(cube);
+    const geometry = new THREE.BoxGeometry(1, 1, 1);
+    const material = new THREE.MeshBasicMaterial({ color: 0x00ff88 });
+    const cube = new THREE.Mesh(geometry, material);
+    scene.add(cube);
 
     // TODO: 한 번만 렌더링 (정적 화면)
-    // renderer.render(scene, camera);
+    renderer.render(scene, camera);
 
     return () => {
-      // renderer.dispose();
-      // geometry.dispose();
-      // material.dispose();
+      renderer.dispose();
+      geometry.dispose();
+      material.dispose();
     };
   }, []);
 

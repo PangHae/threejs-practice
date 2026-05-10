@@ -26,42 +26,64 @@ export default function GeometryMaterial() {
     mountRef.current.appendChild(renderer.domElement);
 
     // TODO: 조명 추가 (없으면 Lambert/Standard는 검게 보임)
-    // const ambient = new THREE.AmbientLight(0xffffff, 0.5);
-    // const dirLight = new THREE.DirectionalLight(0xffffff, 1);
-    // dirLight.position.set(5, 5, 5);
-    // scene.add(ambient, dirLight);
+    const ambient = new THREE.AmbientLight(0xffffff, 0.5);
+    const dirLight = new THREE.DirectionalLight(0xffffff, 1);
+    dirLight.position.set(5, 5, 5);
+    scene.add(ambient, dirLight);
 
     // TODO: 왼쪽 - BoxGeometry + MeshBasicMaterial (x: -3)
-    // const box = new THREE.Mesh(
-    //   new THREE.BoxGeometry(1.5, 1.5, 1.5),
-    //   new THREE.MeshBasicMaterial({ color: 0xff6b6b })
-    // );
-    // box.position.x = -3;
-    // scene.add(box);
+    const box = new THREE.Mesh(
+      new THREE.BoxGeometry(1.5, 1.5, 1.5),
+      new THREE.MeshStandardMaterial({
+        color: 0xff6b6b,
+        roughness: 0,
+        metalness: 0,
+      }),
+    );
+    box.position.x = -3;
+    scene.add(box);
 
     // TODO: 가운데 - SphereGeometry + MeshLambertMaterial (x: 0)
     // 힌트: SphereGeometry(radius, widthSegments, heightSegments)
-    // const sphere = ...
+    const sphere = new THREE.Mesh(
+      new THREE.SphereGeometry(1.5, 1.5, 1.5),
+      new THREE.MeshStandardMaterial({
+        color: 0xff6b6b,
+        roughness: 0.5,
+        metalness: 0,
+      }),
+    );
+    sphere.position.x = 0;
+    scene.add(sphere);
 
     // TODO: 오른쪽 - CylinderGeometry + MeshStandardMaterial (x: 3)
     // 힌트: CylinderGeometry(radiusTop, radiusBottom, height, segments)
-    // const cylinder = ...
+    const cylinder = new THREE.Mesh(
+      new THREE.CylinderGeometry(1.5, 1.5, 1.5),
+      new THREE.MeshStandardMaterial({
+        color: 0xff6b6b,
+        roughness: 0.1,
+        metalness: 1,
+      }),
+    );
+    cylinder.position.x = 3;
+    scene.add(cylinder);
 
     // TODO: 애니메이션 루프로 세 오브젝트 회전
-    // let frameId: number;
-    // const animate = () => {
-    //   frameId = requestAnimationFrame(animate);
-    //   box.rotation.y += 0.01;
-    //   sphere.rotation.y += 0.01;
-    //   cylinder.rotation.y += 0.01;
-    //   renderer.render(scene, camera);
-    // };
-    // animate();
+    let frameId: number;
+    const animate = () => {
+      frameId = requestAnimationFrame(animate);
+      box.rotation.y += 0.01;
+      sphere.rotation.y += 0.01;
+      cylinder.rotation.y += 0.01;
+      renderer.render(scene, camera);
+    };
+    animate();
 
     renderer.render(scene, camera);
 
     return () => {
-      // cancelAnimationFrame(frameId);
+      cancelAnimationFrame(frameId);
       renderer.dispose();
       mountRef.current?.removeChild(renderer.domElement);
     };
