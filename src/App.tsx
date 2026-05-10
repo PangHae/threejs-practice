@@ -8,6 +8,7 @@ import RotationQuaternion from "./chapters/06-rotation-quaternion";
 import InstancedMeshChapter from "./chapters/07-instanced-mesh";
 import MemoryCleanup from "./chapters/08-memory-cleanup";
 import GltfLoader from "./chapters/09-gltf-loader";
+import GltfExternal from "./chapters/10-gltf-external";
 
 const CHAPTERS = [
   { id: "01", label: "Basic Scene", Component: BasicScene },
@@ -19,6 +20,7 @@ const CHAPTERS = [
   { id: "07", label: "InstancedMesh", Component: InstancedMeshChapter },
   { id: "08", label: "Memory Cleanup", Component: MemoryCleanup },
   { id: "09", label: "GLTF Loader", Component: GltfLoader },
+  { id: "10", label: "GLTF External", Component: GltfExternal },
 ];
 
 export default function App() {
